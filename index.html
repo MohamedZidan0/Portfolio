@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Zidan | Engineering Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* ======================================== 1. THEME VARIABLES ======================================== */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --accent: #06b6d4;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 10px 40px -10px rgba(0,0,0,0.08);
+            --font-main: 'Outfit', sans-serif;
+            --font-code: 'JetBrains Mono', monospace;
+        }
+
+        [data-theme="dark"] {
+            --primary: #3b82f6;
+            --primary-dark: #60a5fa;
+            --accent: #22d3ee;
+            --bg-body: #0b1120;
+            --bg-card: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
+        }
+
+        /* ======================================== 2. GLOBAL STYLES ======================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+            transition: 0.3s ease;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-body); }
+        ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 5px; }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-padding { padding: 100px 0; }
+        .text-center { text-align: center; }
+
+        /* Typography */
+        h1, h2, h3 { font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; }
+        .section-tag { font-family: var(--font-code); color: var(--accent); font-size: 0.9rem; margin-bottom: 10px; display: block; text-transform: uppercase; letter-spacing: 1px; }
+        .section-title { font-size: 2.5rem; margin-bottom: 50px; position: relative; display: inline-block; }
+
+        /* Buttons */
+        .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 30px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.3s; font-family: var(--font-main); }
+        .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; border: none; box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(37, 99, 235, 0.4); }
+        .btn-outline { background: transparent; border: 2px solid var(--border); color: var(--text-main); }
+        .btn-outline:hover { border-color: var(--text-main); background: var(--text-main); color: var(--bg-body); }
+
+        /* ======================================== 3. NAVBAR & LOGO ======================================== */
+        nav { position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(255, 255, 255, 0.0); backdrop-filter: blur(10px); transition: 0.3s; padding: 20px 0; }
+        nav.scrolled { background: var(--bg-card); padding: 15px 0; box-shadow: var(--shadow); border-bottom: 1px solid var(--border); }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .logo span { color: var(--primary); font-size: 2.2rem; line-height: 0; margin-left: 2px; }
+        .logo:hover { transform: scale(1.05); letter-spacing: 1px; }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 500; font-size: 1rem; }
+        .nav-links a:hover { color: var(--primary); }
+        .theme-toggle { cursor: pointer; font-size: 1.2rem; color: var(--text-main); }
+
+        /* ======================================== 4. HERO SECTION ======================================== */
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: space-between; padding-top: 80px; }
+        .hero-text h1 { font-size: 4rem; margin-bottom: 20px; }
+        .hero-text p { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin-bottom: 30px; }
+        .hero-img-box { position: relative; }
+        .hero-img { max-width: 380px; border-radius: 20px; box-shadow: var(--shadow); transition: 0.4s; }
+        .hero-img:hover { transform: translateY(-10px); }
+
+        /* ======================================== 5. ABOUT SECTION ======================================== */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-text p { color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; font-size: 1.1rem; }
+        .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .stat-item { background: var(--bg-body); padding: 20px; border-radius: 12px; border: 1px solid var(--border); transition: 0.3s; }
+        .stat-item:hover { border-color: var(--primary); transform: translateY(-5px); }
+        .stat-item h4 { color: var(--primary); font-size: 1.5rem; margin-bottom: 5px; }
+
+        /* ======================================== 6. SKILLS & CHARTS ======================================== */
+        .skills-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .skill-bar { margin-bottom: 25px; }
+        .bar-info { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 600; }
+        .bar-bg { width: 100%; height: 12px; background: var(--border); border-radius: 6px; overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 6px; width: 0; transition: 1.5s ease-in-out; }
+        .fill-1 { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+        .fill-2 { background: linear-gradient(90deg, #059669, #34d399); }
+        .fill-3 { background: linear-gradient(90deg, #d97706, #fbbf24); }
+        .fill-4 { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+        .chart-container { background: var(--bg-card); padding: 20px; border-radius: 16px; border: 1px solid var(--border); height: 400px; }
+
+        /* ======================================== 7. PROJECTS ======================================== */
+        .project-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: 0.4s; }
+        .project-card:hover { transform: translateY(-10px); box-shadow: var(--shadow); border-color: var(--primary); }
+        .p-img-container { height: 220px; overflow: hidden; }
+        .p-img-container img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .p-content { padding: 25px; }
+        .tech-badge { font-size: 0.75rem; padding: 5px 12px; border-radius: 20px; background: rgba(37, 99, 235, 0.1); color: var(--primary); font-weight: 600; margin-right: 5px; }
+
+        /* ======================================== 8. CONTACT ======================================== */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .info-card { background: var(--bg-card); padding: 30px; border-radius: 16px; border: 1px solid var(--border); text-align: center; }
+        .info-card i { font-size: 2rem; color: var(--primary); margin-bottom: 15px; }
+
+        @media (max-width: 900px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 120px; }
+            .about-grid, .skills-wrapper, .contact-grid { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">ZIDAN<span>.</span></a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Stats</a>
+                <a href="#projects">Work</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="theme-toggle" id="theme-btn"><i class="fa-solid fa-moon"></i></div>
+        </div>
+    </nav>
+
+    <section class="hero container">
+        <div class="hero-text" data-aos="fade-right">
+            <span class="section-tag">WELCOME TO MY WORLD</span>
+            <h1>I'm Mohamed Zidan, <br><span style="color: var(--primary);" id="typed-text"></span></h1>
+            <p>Electrical Engineering student combining hardware logic with software creativity. I build robust, scalable, and efficient full-stack solutions.</p>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-briefcase"></i> View Projects</a>
+                <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> Contact Me</a>
+            </div>
+        </div>
+        <div class="hero-img-box" data-aos="fade-left">
+            <img class="hero-img" src="Me.jpg" alt="Mohamed Zidan">
+        </div>
+    </section>
+
+    <section id="about" class="section-padding" style="background-color: var(--bg-card);">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text" data-aos="fade-up">
+                    <span class="section-tag">WHO AM I?</span>
+                    <h2 class="section-title">About Me</h2>
+                    <p>
+                        Hello! I'm <strong>Mohamed Zidan</strong>, an Electrical Engineering student with a passion for bridging the gap between hardware and software. My journey started with circuits and microcontrollers, which naturally led me into the world of programming.
+                    </p>
+                    <p>
+                        I specialize in developing <strong>Full-Stack applications</strong> using .NET technologies while maintaining a strong foundation in <strong>Embedded Systems</strong>. I love solving complex problems and turning ideas into functional, high-quality products.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <h4>2+</h4>
+                            <p>Years of Learning</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>10+</h4>
+                            <p>Projects Completed</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image" data-aos="fade-left">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section-padding">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up">
+                <span class="section-tag">MY ARSENAL</span>
+                <h2 class="section-title">Technical Proficiency</h2>
+            </div>
+            <div class="skills-wrapper">
+                <div class="bars-container" data-aos="fade-right">
+                    <h3>Core Skills</h3>
+                    <div class="skill-bar">
+                        <div class="bar-info"><span>C# & .NET Core</span> <span>90%</span></div>
+                        <div class="bar-bg"><div class="bar-fill fill-1" data-width="90%"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="bar-info"><span>Database (SQL)</span> <span>85%</span></div>
+                        <div class="bar-bg"><div class="bar-fill fill-2" data-width="85%"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="bar-info"><span>JavaScript / React Concepts</span> <span>80%</span></div>
+                        <div class="bar-bg"><div class="bar-fill fill-3" data-width="80%"></div></div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="bar-info"><span>Embedded Systems</span> <span>75%</span></div>
+                        <div class="bar-bg"><div class="bar-fill fill-4" data-width="75%"></div></div>
+                    </div>
+                </div>
+                <div class="chart-container" data-aos="zoom-in">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section-padding" style="background-color: var(--bg-card);">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up">
+                <span class="section-tag">PORTFOLIO</span>
+                <h2 class="section-title">Recent Works</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+                <div class="project-card" data-aos="fade-up">
+                    <div class="p-img-container"><img src="project1.jpg" alt="Power Supply"></div>
+                    <div class="p-content">
+                        <h3>Smart Power Supply</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 15px;">Dual-source smart system integrating Solar & AC power.</p>
+                        <a href="https://mohamedzidan0.github.io/smart-power-supply/" target="_blank" class="btn btn-outline" style="width: 100%; justify-content: center;">View Details</a>
+                    </div>
+                </div>
+                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="p-img-container"><img src="project2.png" alt="RC Car"></div>
+                    <div class="p-content">
+                        <h3>Bluetooth Arduino Car</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 15px;">Robotic vehicle controlled via mobile app using HC-05.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Arduino</span>
+                            <span class="tech-badge">Robotics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up">
+                <span class="section-tag">CONTACT</span>
+                <h2 class="section-title">Let's Work Together</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="info-card" data-aos="zoom-in">
+                    <i class="fa-solid fa-envelope"></i>
+                    <h3>Email Me</h3>
+                    <a href="mailto:mohamedhamadazidan@gmail.com" style="color: var(--primary); font-weight: bold;">mohamedhamadazidan@gmail.com</a>
+                </div>
+                <div class="info-card" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <h3>Social Media</h3>
+                    <div style="display: flex; justify-content: center; gap: 20px; font-size: 1.5rem; margin-top: 15px;">
+                        <a href="https://www.linkedin.com/in/mohamed-zidan-00a414376/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+<a href="https://github.com/MohamedZidan0" target="_blank"><i class="fa-brands fa-github"></i></a>
+<a href="https://www.instagram.com/mo.h.zidan/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+<a href="https://www.youtube.com/@DevZone-1" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+<a href="https://www.facebook.com/M0.H.Zidan" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 40px 0; text-align: center; border-top: 1px solid var(--border);">
+        <p>&copy; <span id="year"></span> <strong>Mohamed Zidan</strong></p>
+    </footer>
+
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        new Typed('#typed-text', {
+            strings: ['Full Stack Developer.', 'Electrical Engineer.', 'Problem Solver.'],
+            typeSpeed: 50, backSpeed: 30, loop: true
+        });
+
+        const ctx = document.getElementById('radarChart').getContext('2d');
+        const myChart = new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['Coding', 'Electronics', 'Design', 'Database', 'Logic', 'Testing'],
+                datasets: [{
+                    label: 'Skill Level',
+                    data: [90, 85, 75, 85, 95, 80],
+                    backgroundColor: 'rgba(37, 99, 235, 0.2)',
+                    borderColor: '#2563eb',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        grid: { color: 'rgba(128, 128, 128, 0.2)' },
+                        pointLabels: { font: { size: 12 } }
+                    }
+                }
+            }
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    document.querySelectorAll('.bar-fill').forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-width');
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+        observer.observe(document.querySelector('.bars-container'));
+
+        const themeBtn = document.getElementById('theme-btn');
+        themeBtn.addEventListener('click', () => {
+            let current = document.documentElement.getAttribute('data-theme');
+            let next = current === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            themeBtn.innerHTML = next === 'light' ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+        });
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if(window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
